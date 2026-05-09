@@ -1,0 +1,13 @@
+[build]
+  publish = "public"
+  command = "npm install"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["views/**", "website_data/**", "public/assets/website_images/cert/**", "public/assets/website_images/thumbnails/**"]
+
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = false
